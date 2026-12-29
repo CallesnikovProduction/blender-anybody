@@ -1,0 +1,56 @@
+{
+  "cycle": "DAY-2-4",
+  "base_commit": "0292a7e74552b0bd2d62c3c037d79c0b4c436eb96175759d9c04b9365c3a255f",
+  "accepted_portrait_geometry": "B from DAY-2-2; unchanged",
+  "static_interface_decision": "E accepted as a separate editable technical layer. No portrait promotion.",
+  "package_sha256": "aef7256be26131a6bde210f405dfb80b62c49d41f7d491614df028aba7f78c69",
+  "package_bytes": 1882781,
+  "full_package_sha256": "996df686d2ba1f87d2e7a70115ce23943c756efa2f8fa63384b212de5bdb48fd",
+  "full_package_bytes": 24379896,
+  "active_scene": "01 | DAY-2-2 • editable form",
+  "interface_scene": "08 | E • Orbital interface",
+  "sections_scene": "09 | E • Orbital interface sections",
+  "baseline_scene_count_unchanged": 7,
+  "final_scene_count": 9,
+  "frozen_render_pairs": 20,
+  "model_measurements": {
+    "original_face_vertices": 1603,
+    "protected_original_face_vertices": 1356,
+    "affected_original_face_vertices": 247,
+    "max_axis_Y_movement_nominal_mm": 0.23113,
+    "candidate_face_vertices": 1851,
+    "candidate_face_triangles": 3540,
+    "unchanged_canthal_positions": 4,
+    "shells_are_open_anterior_sectors": 2,
+    "probes_per_original_rim": 64,
+    "baseline_shell_hits_X_minus_and_plus": [
+      58,
+      60
+    ],
+    "candidate_shell_hits_X_minus_and_plus": [
+      64,
+      64
+    ],
+    "max_E_contact_distance_from_rim_nominal_mm": 0.225,
+    "independent_contact_p95_nominal_mm_approx": 0.093,
+    "rays_sampled_inside_aperture": 24959,
+    "E_empty_rays_in_selected_aperture_samples": 0,
+    "rays_sampled_in_hard_view_corner_roi": 8360,
+    "hard_view_empty_rays": 0,
+    "front_visible_eye_area_delta_pct_by_X_side": [
+      -5.62,
+      -4.66
+    ],
+    "probe_scope": "finite directions, render rays and boundary contact only; not measurements of the subject"
+  },
+  "G0": "PASS",
+  "G1": "NOT VERIFIED",
+  "G2": "static lid-to-surface interface PASS; full eye appearance and optics NOT VERIFIED",
+  "G3": "NOT VERIFIED; no new lash-axis collision in diagnostics, not rebound to E",
+  "G4": "NOT VERIFIED for likeness",
+  "G5": "PASS",
+  "G6": "NOT VERIFIED",
+  "reopen_B_RGB_identical": true,
+  "private_media_embedded": 0,
+  "external_resources": 0
+}
