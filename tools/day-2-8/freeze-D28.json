@@ -1,0 +1,349 @@
+{
+  "schema": "orbit-render-v1",
+  "coordinates": "X camera-positive on screen right in front view; anterior -Y; superior +Z; absolute source scene coordinates",
+  "style": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 48,
+    "seed": 23,
+    "threads": 2,
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "compositing": false,
+    "denoise": false
+  },
+  "world": {
+    "rgb": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "strength": 0.32
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "distance": 0.48,
+    "clip_start": 0.001,
+    "clip_end": 3.0,
+    "dof": false
+  },
+  "focal_target_yz": [
+    0.027,
+    -0.01
+  ],
+  "modes": {
+    "head_front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 0,
+      "span": 0.324,
+      "size": [
+        462,
+        447
+      ],
+      "projection": "PERSP",
+      "distance": 0.6,
+      "lens_mm": 65.0,
+      "sensor_mm": 36.0,
+      "samples": 32
+    },
+    "head_neg35": {
+      "x": 0.0002,
+      "az": -35,
+      "el": 3,
+      "span": 0.324,
+      "size": [
+        462,
+        447
+      ],
+      "projection": "PERSP",
+      "distance": 0.6,
+      "lens_mm": 65.0,
+      "sensor_mm": 36.0,
+      "samples": 32
+    },
+    "head_pos35": {
+      "x": 0.0002,
+      "az": 35,
+      "el": 3,
+      "span": 0.324,
+      "size": [
+        462,
+        447
+      ],
+      "projection": "PERSP",
+      "distance": 0.6,
+      "lens_mm": 65.0,
+      "sensor_mm": 36.0,
+      "samples": 32
+    },
+    "eyes_front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 0,
+      "span": 0.117,
+      "size": [
+        568,
+        326
+      ],
+      "target_yz": [
+        -0.035,
+        0.028
+      ]
+    },
+    "eyes_neg35": {
+      "x": 0.0002,
+      "az": -35,
+      "el": 0,
+      "span": 0.117,
+      "size": [
+        568,
+        326
+      ],
+      "target_yz": [
+        -0.035,
+        0.028
+      ]
+    },
+    "eyes_pos35": {
+      "x": 0.0002,
+      "az": 35,
+      "el": 0,
+      "span": 0.117,
+      "size": [
+        568,
+        326
+      ],
+      "target_yz": [
+        -0.035,
+        0.028
+      ]
+    },
+    "eye_neg63": {
+      "x": -0.0327,
+      "az": -63,
+      "el": 0,
+      "span": 0.057,
+      "size": [
+        448,
+        278
+      ],
+      "target_yz": [
+        -0.034,
+        0.028
+      ]
+    },
+    "eye_pos72": {
+      "x": 0.0319,
+      "az": 72,
+      "el": 1,
+      "span": 0.057,
+      "size": [
+        448,
+        278
+      ],
+      "target_yz": [
+        -0.034,
+        0.028
+      ]
+    }
+  },
+  "light_aim": [
+    0.0002,
+    -0.022,
+    0.012
+  ],
+  "lights": {
+    "window_left": [
+      [
+        "Window",
+        [
+          -0.19,
+          -0.305,
+          0.22
+        ],
+        0.16,
+        3.85,
+        0.23
+      ],
+      [
+        "Fill",
+        [
+          0.27,
+          -0.17,
+          0.1
+        ],
+        0.32,
+        0.72,
+        null
+      ],
+      [
+        "Ambient rear",
+        [
+          0.15,
+          0.21,
+          0.28
+        ],
+        0.23,
+        1.06,
+        null
+      ]
+    ],
+    "window_right": [
+      [
+        "Window",
+        [
+          0.19,
+          -0.305,
+          0.22
+        ],
+        0.16,
+        3.85,
+        0.23
+      ],
+      [
+        "Fill",
+        [
+          0.27,
+          -0.17,
+          0.1
+        ],
+        0.32,
+        0.72,
+        null
+      ],
+      [
+        "Ambient rear",
+        [
+          0.15,
+          0.21,
+          0.28
+        ],
+        0.23,
+        1.06,
+        null
+      ]
+    ]
+  },
+  "clay": {
+    "head": {
+      "base": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "rough": 0.71,
+      "spec": 0.17
+    },
+    "eye": {
+      "base": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "rough": 0.36,
+      "spec": 0.26
+    }
+  },
+  "takes": [
+    [
+      "01_pos72_window_left",
+      "eye_pos72",
+      "window_left",
+      "native"
+    ],
+    [
+      "02_neg63_window_left",
+      "eye_neg63",
+      "window_left",
+      "native"
+    ],
+    [
+      "03_eyes_front_window_left",
+      "eyes_front",
+      "window_left",
+      "native"
+    ],
+    [
+      "04_eyes_front_window_right",
+      "eyes_front",
+      "window_right",
+      "native"
+    ],
+    [
+      "05_pos72_window_right",
+      "eye_pos72",
+      "window_right",
+      "native"
+    ],
+    [
+      "06_neg63_window_right",
+      "eye_neg63",
+      "window_right",
+      "native"
+    ],
+    [
+      "07_eyes_neg35_window_left",
+      "eyes_neg35",
+      "window_left",
+      "native"
+    ],
+    [
+      "08_eyes_pos35_window_left",
+      "eyes_pos35",
+      "window_left",
+      "native"
+    ],
+    [
+      "09_pos72_bypass",
+      "eye_pos72",
+      "window_left",
+      "bypass"
+    ],
+    [
+      "10_neg63_bypass",
+      "eye_neg63",
+      "window_left",
+      "bypass"
+    ],
+    [
+      "11_pos72_clay",
+      "eye_pos72",
+      "window_left",
+      "clay"
+    ],
+    [
+      "12_neg63_clay",
+      "eye_neg63",
+      "window_left",
+      "clay"
+    ],
+    [
+      "13_head_front_window",
+      "head_front",
+      "window_left",
+      "native"
+    ],
+    [
+      "14_head_neg35_window",
+      "head_neg35",
+      "window_left",
+      "native"
+    ],
+    [
+      "15_head_pos35_window",
+      "head_pos35",
+      "window_left",
+      "native"
+    ]
+  ],
+  "cycles_bounces": {
+    "max_bounces": 16,
+    "diffuse_bounces": 3,
+    "glossy_bounces": 12,
+    "transmission_bounces": 14,
+    "transparent_max_bounces": 16
+  }
+}
