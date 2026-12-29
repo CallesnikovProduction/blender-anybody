@@ -1,0 +1,50 @@
+{
+  "cycle": "DAY-2-3",
+  "historical_base": "370efe81a747b43ec73337ffe627a0b445952181466a6da98520c0a2e81ae020",
+  "branch_base": "8749250426f63fde8872bb19fbc282a8aeafcf088364c80033f86ff5b3bace87",
+  "retained_accepted_geometry": "B, unchanged since DAY-2-2",
+  "package_sha256": "8a79d8ca1a8962ca093db2ba64beb16080bab2512ea1e0d3e5c14d0669c54ec3",
+  "package_bytes": 1432002,
+  "shape_alternatives": {
+    "C": "historical width adjustment; focal and pose sensitivity preclude promotion",
+    "D": "editable depth-only experiment; retained in isolated review scene",
+    "D_moved_vertices_face": 100,
+    "D_moved_vertices_support": 97,
+    "D_max_displacement_nominal_mm": 1.0,
+    "D_unchanged_linked_rim_correspondences": 36,
+    "D_added_nonseam_intersections": 0
+  },
+  "release": {
+    "active_scene": "01 | DAY-2-2 • editable form",
+    "comparison_scene": "07 | EXPERIMENT D • cheek depth",
+    "original_scene_fingerprints_preserved": 6,
+    "new_model_only_section_levels": 5,
+    "new_optional_model_section_curves": 10,
+    "original_head_guides_preserved": 44,
+    "reopen_geometry_test": "PASS",
+    "legacy_guide_and_view_layers": "preserved",
+    "reopen_control_pixels": [
+      490,
+      566
+    ],
+    "control_render_rgb_equal_to_original_B": true,
+    "private_media_embedded": 0,
+    "external_resources": 0
+  },
+  "quality_gates": {
+    "G0": "PASS, baseline / tools verified; working registration remains approximate",
+    "G1": "NOT VERIFIED; no robust winner on shape",
+    "G2": "FAIL; original eye insert geometry remains in the master",
+    "G3": "NOT VERIFIED; no new local collision in diagnostic full-groom sampling; no finished groom acceptance",
+    "G4": "NOT VERIFIED; independent view does not resolve depth or likeness",
+    "G5": "PASS for this editable geometry package; not a full asset acceptance",
+    "G6": "NOT VERIFIED; release permission is not subject acceptance of likeness"
+  },
+  "secondary_ocular_test": {
+    "disposition": "rejected; closed provisional inserts reduce central shading spokes but lid-interface defect remains",
+    "lid_and_iris_proxies_unchanged": true,
+    "unresolved_nonrim_overlap_pairs_R_after": 122,
+    "unresolved_nonrim_overlap_pairs_L_after": 138,
+    "master_unchanged": true
+  }
+}
