@@ -603,6 +603,6 @@
     "transparent_max_bounces": 16
   },
   "notes": [
-    "Objects explicitly selected; omitting groom args means bare native. Clay and bypass also exclude groom to expose construction. Native retains transparent optics, clay and bypass omit transparent cornea. Exact D28 eye coordinates and light timings; full head plates use new wider orthographic camera. Same pose for all variants, not calibrated to V03."
+    "Objects explicitly selected; omitting groom args means bare native. Clay and bypass also exclude groom to expose construction. Native retains transparent optics, clay and bypass omit transparent cornea. Exact D28 eye coordinates and light timings; full head plates use new wider orthographic camera. Same pose for all variants, not calibrated to source photography."
   ]
 }
