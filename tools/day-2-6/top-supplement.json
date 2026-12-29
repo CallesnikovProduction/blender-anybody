@@ -1,0 +1,157 @@
+{
+  "schema": "orbit-render-v1",
+  "coordinates": "X camera-positive on screen right in front view; anterior -Y; superior +Z; absolute source scene coordinates",
+  "style": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "seed": 23,
+    "threads": 2,
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "compositing": false,
+    "denoise": false
+  },
+  "world": {
+    "rgb": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "strength": 0.34
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "distance": 0.48,
+    "clip_start": 0.001,
+    "clip_end": 3.0,
+    "dof": false
+  },
+  "focal_target_yz": [
+    0.028,
+    -0.012
+  ],
+  "modes": {
+    "zenith": {
+      "x": 0.0002,
+      "az": 180,
+      "el": 89.9,
+      "span": 0.235,
+      "size": [
+        560,
+        560
+      ],
+      "target_yz": [
+        0.037,
+        0.018
+      ]
+    }
+  },
+  "light_aim": [
+    0.0002,
+    0.042,
+    0.03
+  ],
+  "lights": {
+    "day": [
+      [
+        "Main",
+        [
+          -0.27,
+          -0.28,
+          0.34
+        ],
+        0.28,
+        5.4
+      ],
+      [
+        "Fill",
+        [
+          0.31,
+          -0.15,
+          0.2
+        ],
+        0.31,
+        2.0
+      ],
+      [
+        "Rear",
+        [
+          0.15,
+          0.3,
+          0.31
+        ],
+        0.25,
+        3.8
+      ]
+    ],
+    "rake": [
+      [
+        "Skim",
+        [
+          -0.27,
+          0.2,
+          0.14
+        ],
+        0.045,
+        4.6
+      ],
+      [
+        "Fill",
+        [
+          0.29,
+          0.17,
+          0.13
+        ],
+        0.24,
+        1.05
+      ],
+      [
+        "Front",
+        [
+          0.14,
+          -0.27,
+          0.19
+        ],
+        0.23,
+        0.75
+      ]
+    ]
+  },
+  "clay": {
+    "head": {
+      "base": [
+        0.33,
+        0.33,
+        0.33
+      ],
+      "rough": 0.72,
+      "spec": 0.18
+    },
+    "eye": {
+      "base": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "rough": 0.36,
+      "spec": 0.26
+    }
+  },
+  "takes": [
+    [
+      "zenith_day_clay",
+      "zenith",
+      "day",
+      "clay"
+    ],
+    [
+      "zenith_rake_clay",
+      "zenith",
+      "rake",
+      "clay"
+    ]
+  ]
+}

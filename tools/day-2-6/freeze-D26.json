@@ -1,0 +1,337 @@
+{
+  "schema": "orbit-render-v1",
+  "coordinates": "X camera-positive on screen right in front view; anterior -Y; superior +Z; absolute source scene coordinates",
+  "style": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 16,
+    "seed": 23,
+    "threads": 2,
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "compositing": false,
+    "denoise": false
+  },
+  "world": {
+    "rgb": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "strength": 0.34
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "distance": 0.48,
+    "clip_start": 0.001,
+    "clip_end": 3.0,
+    "dof": false
+  },
+  "focal_target_yz": [
+    0.028,
+    -0.012
+  ],
+  "modes": {
+    "front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 0,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "neg45": {
+      "x": 0.0002,
+      "az": -45,
+      "el": 0,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "pos45": {
+      "x": 0.0002,
+      "az": 45,
+      "el": 0,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "neg90": {
+      "x": 0.0002,
+      "az": -90,
+      "el": 0,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "pos90": {
+      "x": 0.0002,
+      "az": 90,
+      "el": 0,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "rear": {
+      "x": 0.0002,
+      "az": 180,
+      "el": 0,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "rear_high": {
+      "x": 0.0002,
+      "az": -150,
+      "el": 32,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "upper_quarter": {
+      "x": 0.0002,
+      "az": -44,
+      "el": 48,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "low": {
+      "x": 0.0002,
+      "az": -35,
+      "el": -22,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ]
+    },
+    "perspective_portrait": {
+      "x": 0.0002,
+      "az": -28,
+      "el": 4,
+      "span": 0.32,
+      "size": [
+        504,
+        500
+      ],
+      "projection": "PERSP",
+      "distance": 0.6,
+      "lens_mm": 65.0,
+      "sensor_mm": 36.0
+    }
+  },
+  "light_aim": [
+    0.0002,
+    0.042,
+    0.03
+  ],
+  "lights": {
+    "day": [
+      [
+        "Main",
+        [
+          -0.27,
+          -0.28,
+          0.34
+        ],
+        0.28,
+        5.4
+      ],
+      [
+        "Fill",
+        [
+          0.31,
+          -0.15,
+          0.2
+        ],
+        0.31,
+        2.0
+      ],
+      [
+        "Rear",
+        [
+          0.15,
+          0.3,
+          0.31
+        ],
+        0.25,
+        3.8
+      ]
+    ],
+    "rake": [
+      [
+        "Skim",
+        [
+          -0.27,
+          0.2,
+          0.14
+        ],
+        0.045,
+        4.6
+      ],
+      [
+        "Fill",
+        [
+          0.29,
+          0.17,
+          0.13
+        ],
+        0.24,
+        1.05
+      ],
+      [
+        "Front",
+        [
+          0.14,
+          -0.27,
+          0.19
+        ],
+        0.23,
+        0.75
+      ]
+    ]
+  },
+  "clay": {
+    "head": {
+      "base": [
+        0.33,
+        0.33,
+        0.33
+      ],
+      "rough": 0.72,
+      "spec": 0.18
+    },
+    "eye": {
+      "base": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "rough": 0.36,
+      "spec": 0.26
+    }
+  },
+  "takes": [
+    [
+      "front_day",
+      "front",
+      "day",
+      "clay"
+    ],
+    [
+      "neg90_day",
+      "neg90",
+      "day",
+      "clay"
+    ],
+    [
+      "rear_high_day",
+      "rear_high",
+      "day",
+      "clay"
+    ],
+    [
+      "upper_quarter_day",
+      "upper_quarter",
+      "day",
+      "clay"
+    ],
+    [
+      "rear_high_rake",
+      "rear_high",
+      "rake",
+      "clay"
+    ],
+    [
+      "front_native",
+      "front",
+      "day",
+      "native"
+    ],
+    [
+      "neg45_day",
+      "neg45",
+      "day",
+      "clay"
+    ],
+    [
+      "pos45_day",
+      "pos45",
+      "day",
+      "clay"
+    ],
+    [
+      "pos90_day",
+      "pos90",
+      "day",
+      "clay"
+    ],
+    [
+      "rear_day",
+      "rear",
+      "day",
+      "clay"
+    ],
+    [
+      "low_day",
+      "low",
+      "day",
+      "clay"
+    ],
+    [
+      "neg90_rake",
+      "neg90",
+      "rake",
+      "clay"
+    ],
+    [
+      "upper_quarter_rake",
+      "upper_quarter",
+      "rake",
+      "clay"
+    ],
+    [
+      "rear_rake",
+      "rear",
+      "rake",
+      "clay"
+    ],
+    [
+      "pos45_native",
+      "pos45",
+      "day",
+      "native"
+    ],
+    [
+      "rear_high_native",
+      "rear_high",
+      "day",
+      "native"
+    ],
+    [
+      "perspective_native",
+      "perspective_portrait",
+      "day",
+      "native"
+    ]
+  ]
+}
