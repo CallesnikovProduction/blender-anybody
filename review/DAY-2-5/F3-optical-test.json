@@ -1,0 +1,68 @@
+{
+  "samples": 64,
+  "rgb_diff_not_perceptual_score": true,
+  "paired_views": {
+    "wide_front_rake": {
+      "camera_light_samples_sidecars_equal": true,
+      "rgb_changed_pixels_full": 5285,
+      "fixed_window_count_gt12_of_255": 1137,
+      "fixed_window_pixels": 42336,
+      "fixed_window_mean_rgb_absolute_delta": 0.953
+    },
+    "wide_front_rake-right": {
+      "camera_light_samples_sidecars_equal": true,
+      "rgb_changed_pixels_full": 5151,
+      "fixed_window_count_gt12_of_255": 1259,
+      "fixed_window_pixels": 42336,
+      "fixed_window_mean_rgb_absolute_delta": 1.037
+    },
+    "eye_neg63_rake": {
+      "camera_light_samples_sidecars_equal": true,
+      "rgb_changed_pixels_full": 9115,
+      "fixed_window_count_gt12_of_255": 3035,
+      "fixed_window_pixels": 17934,
+      "fixed_window_mean_rgb_absolute_delta": 8.081
+    },
+    "eye_neg63_rake-right": {
+      "camera_light_samples_sidecars_equal": true,
+      "rgb_changed_pixels_full": 8673,
+      "fixed_window_count_gt12_of_255": 2508,
+      "fixed_window_pixels": 17934,
+      "fixed_window_mean_rgb_absolute_delta": 5.071
+    },
+    "profile_pos72_rake": {
+      "camera_light_samples_sidecars_equal": true,
+      "rgb_changed_pixels_full": 6289,
+      "fixed_window_count_gt12_of_255": 1276,
+      "fixed_window_pixels": 17934,
+      "fixed_window_mean_rgb_absolute_delta": 2.395
+    },
+    "profile_pos72_rake-right": {
+      "camera_light_samples_sidecars_equal": true,
+      "rgb_changed_pixels_full": 6357,
+      "fixed_window_count_gt12_of_255": 1719,
+      "fixed_window_pixels": 17934,
+      "fixed_window_mean_rgb_absolute_delta": 4.495
+    }
+  },
+  "air": 1,
+  "cornea": 1.376,
+  "aqueous_proxy": 1.336,
+  "posterior_ratio": 1.029940119760479,
+  "posterior_air_critical_deg": 46.61413759620998,
+  "posterior_aqueous_critical_deg": 76.1510728340515,
+  "component_scene_unchanged": true,
+  "eyes": {
+    "R": {
+      "posterior_material_polygons": 6784,
+      "front_and_lip_polygons": 7296,
+      "geometry_byte_equivalent_in_memory": true
+    },
+    "L": {
+      "posterior_material_polygons": 6784,
+      "front_and_lip_polygons": 7296,
+      "geometry_byte_equivalent_in_memory": true
+    }
+  },
+  "decision": "held out; no robust oblique iris recovery in matched six takes"
+}

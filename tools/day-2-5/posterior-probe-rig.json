@@ -1,0 +1,246 @@
+{
+  "schema": "orbit-render-v1",
+  "coordinates": "X camera-positive on screen right in front view; anterior -Y; superior +Z; absolute source scene coordinates",
+  "style": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 64,
+    "seed": 23,
+    "threads": 3,
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "compositing": false,
+    "denoise": false
+  },
+  "world": {
+    "rgb": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "strength": 0.34
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "distance": 0.37,
+    "clip_start": 0.001,
+    "clip_end": 3.0,
+    "dof": false
+  },
+  "focal_target_yz": [
+    -0.034,
+    0.028
+  ],
+  "modes": {
+    "wide_front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 0,
+      "span": 0.144,
+      "size": [
+        560,
+        332
+      ]
+    },
+    "eye_neg63": {
+      "x": -0.0327,
+      "az": -63,
+      "el": 0,
+      "span": 0.064,
+      "size": [
+        560,
+        332
+      ]
+    },
+    "profile_pos72": {
+      "x": 0.0319,
+      "az": 72,
+      "el": 1,
+      "span": 0.064,
+      "size": [
+        560,
+        332
+      ]
+    }
+  },
+  "light_aim": [
+    0.0002,
+    -0.033,
+    0.028
+  ],
+  "lights": {
+    "soft": [
+      [
+        "Key",
+        [
+          -0.22,
+          -0.25,
+          0.25
+        ],
+        0.23,
+        4.0
+      ],
+      [
+        "Fill",
+        [
+          0.23,
+          -0.16,
+          0.08
+        ],
+        0.22,
+        1.35
+      ],
+      [
+        "Edge",
+        [
+          0.17,
+          0.08,
+          0.25
+        ],
+        0.14,
+        1.7
+      ]
+    ],
+    "rake": [
+      [
+        "Key",
+        [
+          -0.26,
+          -0.056,
+          0.067
+        ],
+        0.052,
+        3.8
+      ],
+      [
+        "Fill",
+        [
+          0.26,
+          -0.14,
+          0.12
+        ],
+        0.22,
+        0.5
+      ],
+      [
+        "Edge",
+        [
+          0.12,
+          0.14,
+          0.15
+        ],
+        0.14,
+        0.6
+      ]
+    ],
+    "rake-right": [
+      [
+        "Key",
+        [
+          0.26,
+          -0.056,
+          0.067
+        ],
+        0.052,
+        3.8
+      ],
+      [
+        "Fill",
+        [
+          -0.26,
+          -0.14,
+          0.12
+        ],
+        0.22,
+        0.5
+      ],
+      [
+        "Edge",
+        [
+          0.12,
+          0.14,
+          0.15
+        ],
+        0.14,
+        0.6
+      ]
+    ]
+  },
+  "clay": {
+    "head": {
+      "base": [
+        0.33,
+        0.33,
+        0.33
+      ],
+      "rough": 0.7,
+      "spec": 0.18
+    },
+    "eye": {
+      "base": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "rough": 0.36,
+      "spec": 0.26
+    }
+  },
+  "sections": [
+    {
+      "id": "sagital_negX",
+      "axis": "X",
+      "value": -0.0327
+    },
+    {
+      "id": "sagital_posX",
+      "axis": "X",
+      "value": 0.0319
+    },
+    {
+      "id": "horizontal_eye",
+      "axis": "Z",
+      "value": 0.0265
+    }
+  ],
+  "takes": [
+    [
+      "wide_front_rake",
+      "wide_front",
+      "rake",
+      "native"
+    ],
+    [
+      "wide_front_rake-right",
+      "wide_front",
+      "rake-right",
+      "native"
+    ],
+    [
+      "eye_neg63_rake",
+      "eye_neg63",
+      "rake",
+      "native"
+    ],
+    [
+      "eye_neg63_rake-right",
+      "eye_neg63",
+      "rake-right",
+      "native"
+    ],
+    [
+      "profile_pos72_rake",
+      "profile_pos72",
+      "rake",
+      "native"
+    ],
+    [
+      "profile_pos72_rake-right",
+      "profile_pos72",
+      "rake-right",
+      "native"
+    ]
+  ]
+}

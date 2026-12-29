@@ -1,0 +1,63 @@
+{
+  "geometry": {
+    "sha256": "fc141c6a777730809b71b3515bb1f2c05e81d12405b935b12a0e18c66ef64624",
+    "bytes": 3277036,
+    "historical_scenes_exact_for_measured_fields": 9,
+    "F2_component_meshes_exact": true,
+    "native_reopen": true,
+    "resources": {
+      "images": 0,
+      "texts": 0,
+      "libraries": 0,
+      "paths": [],
+      "weak": 0
+    }
+  },
+  "full": {
+    "sha256": "60cece9ae6c86896ff5b0c47b58a06a05fdb281a021bf0776e160b45a6465500",
+    "bytes": 25817419,
+    "historical_scenes_exact_for_measured_fields": 9,
+    "F2_component_meshes_exact": true,
+    "native_reopen": true,
+    "resources": {
+      "images": 0,
+      "texts": 0,
+      "libraries": 0,
+      "paths": [],
+      "weak": 0
+    }
+  },
+  "whole_head_meshes_exact_between_deliveries": true,
+  "hair_original_curve_counts_unchanged": {
+    "Chippa fibers": 13770,
+    "Chippa root guide display": 306,
+    "Chippa sparse outer fibers": 105
+  },
+  "old_active_B": true,
+  "native_matched_renders": {
+    "B/head_front_day_optical.png": {
+      "size": [
+        480,
+        460
+      ],
+      "same_pixels": true,
+      "same_camera_bytes": true
+    },
+    "F2/head_front_day_optical.png": {
+      "size": [
+        480,
+        460
+      ],
+      "same_pixels": true,
+      "same_camera_bytes": true
+    },
+    "F2/eye_pos72_graze_optical.png": {
+      "size": [
+        600,
+        392
+      ],
+      "same_pixels": true,
+      "same_camera_bytes": true
+    }
+  }
+}

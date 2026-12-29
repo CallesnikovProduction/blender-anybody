@@ -1,0 +1,436 @@
+{
+  "schema": "orbit-render-v1",
+  "coordinates": "X camera-positive on screen right in front view; anterior -Y; superior +Z; absolute source scene coordinates",
+  "style": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 64,
+    "seed": 23,
+    "threads": 2,
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "compositing": false,
+    "denoise": false
+  },
+  "world": {
+    "rgb": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "strength": 0.34
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "distance": 0.37,
+    "clip_start": 0.001,
+    "clip_end": 3.0,
+    "dof": false
+  },
+  "focal_target_yz": [
+    -0.034,
+    0.028
+  ],
+  "modes": {
+    "wide_front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 0,
+      "span": 0.144,
+      "size": [
+        640,
+        380
+      ]
+    },
+    "wide_neg32": {
+      "x": 0.0002,
+      "az": -32,
+      "el": 6,
+      "span": 0.144,
+      "size": [
+        640,
+        380
+      ]
+    },
+    "wide_pos32": {
+      "x": 0.0002,
+      "az": 32,
+      "el": 6,
+      "span": 0.144,
+      "size": [
+        640,
+        380
+      ]
+    },
+    "tight_negX": {
+      "x": -0.0327,
+      "az": 0,
+      "el": 0,
+      "span": 0.06,
+      "size": [
+        600,
+        392
+      ]
+    },
+    "tight_posX": {
+      "x": 0.0319,
+      "az": 0,
+      "el": 0,
+      "span": 0.06,
+      "size": [
+        600,
+        392
+      ]
+    },
+    "profile_neg72": {
+      "x": -0.0327,
+      "az": -72,
+      "el": 1,
+      "span": 0.064,
+      "size": [
+        600,
+        392
+      ]
+    },
+    "profile_pos72": {
+      "x": 0.0319,
+      "az": 72,
+      "el": 1,
+      "span": 0.064,
+      "size": [
+        600,
+        392
+      ]
+    },
+    "head_front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 0,
+      "span": 0.288,
+      "size": [
+        480,
+        460
+      ],
+      "target_yz": [
+        0.019,
+        -0.02
+      ]
+    },
+    "head_neg45": {
+      "x": 0.0002,
+      "az": -45,
+      "el": 0,
+      "span": 0.288,
+      "size": [
+        480,
+        460
+      ],
+      "target_yz": [
+        0.019,
+        -0.02
+      ]
+    },
+    "head_pos45": {
+      "x": 0.0002,
+      "az": 45,
+      "el": 0,
+      "span": 0.288,
+      "size": [
+        480,
+        460
+      ],
+      "target_yz": [
+        0.019,
+        -0.02
+      ]
+    },
+    "head_neg90": {
+      "x": 0.0002,
+      "az": -90,
+      "el": 0,
+      "span": 0.288,
+      "size": [
+        480,
+        460
+      ],
+      "target_yz": [
+        0.019,
+        -0.02
+      ]
+    },
+    "head_pos90": {
+      "x": 0.0002,
+      "az": 90,
+      "el": 0,
+      "span": 0.288,
+      "size": [
+        480,
+        460
+      ],
+      "target_yz": [
+        0.019,
+        -0.02
+      ]
+    },
+    "head_low": {
+      "x": 0.0002,
+      "az": -33,
+      "el": -25,
+      "span": 0.288,
+      "size": [
+        480,
+        460
+      ],
+      "target_yz": [
+        0.019,
+        -0.02
+      ]
+    },
+    "eye_neg63": {
+      "x": -0.0327,
+      "az": -63,
+      "el": 0,
+      "span": 0.064,
+      "size": [
+        600,
+        392
+      ]
+    },
+    "eye_pos63": {
+      "x": 0.0319,
+      "az": 63,
+      "el": 0,
+      "span": 0.064,
+      "size": [
+        600,
+        392
+      ]
+    }
+  },
+  "light_aim": [
+    0.0002,
+    -0.033,
+    0.028
+  ],
+  "lights": {
+    "soft": [
+      [
+        "Key",
+        [
+          -0.22,
+          -0.25,
+          0.25
+        ],
+        0.23,
+        4.0
+      ],
+      [
+        "Fill",
+        [
+          0.23,
+          -0.16,
+          0.08
+        ],
+        0.22,
+        1.35
+      ],
+      [
+        "Edge",
+        [
+          0.17,
+          0.08,
+          0.25
+        ],
+        0.14,
+        1.7
+      ]
+    ],
+    "rake": [
+      [
+        "Key",
+        [
+          -0.26,
+          -0.056,
+          0.067
+        ],
+        0.052,
+        3.8
+      ],
+      [
+        "Fill",
+        [
+          0.26,
+          -0.14,
+          0.12
+        ],
+        0.22,
+        0.5
+      ],
+      [
+        "Edge",
+        [
+          0.12,
+          0.14,
+          0.15
+        ],
+        0.14,
+        0.6
+      ]
+    ]
+  },
+  "clay": {
+    "head": {
+      "base": [
+        0.33,
+        0.33,
+        0.33
+      ],
+      "rough": 0.7,
+      "spec": 0.18
+    },
+    "eye": {
+      "base": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "rough": 0.36,
+      "spec": 0.26
+    }
+  },
+  "sections": [
+    {
+      "id": "sagital_negX",
+      "axis": "X",
+      "value": -0.0327
+    },
+    {
+      "id": "sagital_posX",
+      "axis": "X",
+      "value": 0.0319
+    },
+    {
+      "id": "horizontal_eye",
+      "axis": "Z",
+      "value": 0.0265
+    }
+  ],
+  "takes": [
+    [
+      "head_front_day_clay",
+      "head_front",
+      "soft",
+      "clay"
+    ],
+    [
+      "head_neg90_day_clay",
+      "head_neg90",
+      "soft",
+      "clay"
+    ],
+    [
+      "head_pos90_day_clay",
+      "head_pos90",
+      "soft",
+      "clay"
+    ],
+    [
+      "head_front_day_optical",
+      "head_front",
+      "soft",
+      "native"
+    ],
+    [
+      "eye_front_day_optical",
+      "wide_front",
+      "soft",
+      "native"
+    ],
+    [
+      "eye_pos72_graze_optical",
+      "profile_pos72",
+      "rake",
+      "native"
+    ],
+    [
+      "head_neg45_day_clay",
+      "head_neg45",
+      "soft",
+      "clay"
+    ],
+    [
+      "head_pos45_day_clay",
+      "head_pos45",
+      "soft",
+      "clay"
+    ],
+    [
+      "head_low_day_clay",
+      "head_low",
+      "soft",
+      "clay"
+    ],
+    [
+      "head_low_graze_clay",
+      "head_low",
+      "rake",
+      "clay"
+    ],
+    [
+      "head_neg45_day_optical",
+      "head_neg45",
+      "soft",
+      "native"
+    ],
+    [
+      "eye_front_day_clay",
+      "wide_front",
+      "soft",
+      "clay"
+    ],
+    [
+      "eye_neg63_graze_clay",
+      "eye_neg63",
+      "rake",
+      "clay"
+    ],
+    [
+      "eye_pos63_graze_clay",
+      "eye_pos63",
+      "rake",
+      "clay"
+    ],
+    [
+      "eye_neg63_graze_optical",
+      "eye_neg63",
+      "rake",
+      "native"
+    ],
+    [
+      "eye_pos63_graze_optical",
+      "eye_pos63",
+      "rake",
+      "native"
+    ],
+    [
+      "eye_pos72_graze_clay",
+      "profile_pos72",
+      "rake",
+      "clay"
+    ],
+    [
+      "eye_front_graze_optical",
+      "wide_front",
+      "rake",
+      "native"
+    ],
+    [
+      "head_pos45_day_optical",
+      "head_pos45",
+      "soft",
+      "native"
+    ]
+  ]
+}
