@@ -1,6 +1,6 @@
 # Anatomy Engineer — пространственное сходство
 
-[← Главная карта](С%20чего%20начинается%20human-to-3d%20(START).md) · [Референсы](01-references.md) · [Quality gates](03-quality-gates.md)
+[← Главная карта](../human-to-3d-start.md) · [Референсы](../protocols/01-references.md) · [Quality gates](../protocols/03-quality-gates.md)
 
 ## Мандат
 

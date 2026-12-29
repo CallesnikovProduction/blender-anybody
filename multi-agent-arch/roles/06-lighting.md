@@ -1,6 +1,6 @@
 # Cinematographer / Lighting Artist — фотографическая физика
 
-[← Главная карта](С%20чего%20начинается%20human-to-3d%20(START).md) · [Процесс](02-workflow.md) · [Quality gates](03-quality-gates.md)
+[← Главная карта](../human-to-3d-start.md) · [Процесс](../protocols/02-workflow.md) · [Quality gates](../protocols/03-quality-gates.md)
 
 ## Мандат
 
