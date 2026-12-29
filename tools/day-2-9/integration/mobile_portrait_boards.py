@@ -18,7 +18,14 @@ for board in spec['boards']:
   if q.get('require_sidecars',True):
    paths=[Path(path).with_suffix('.camera.json') for path in q['images']]
    assert paths[0].read_bytes()==paths[1].read_bytes(),str(paths)
-  # Keep the original aspect/scale of both images. No cropping, rescale equally if matched.
+  # An explicit common pixel crop is allowed only to remove a known black render-border
+  # margin in a diagnostic; never one crop per image or a perspective change.
+  if q.get('shared_border_crop',False):
+   assert pair[0].size==pair[1].size
+   box=[x.convert('L').point(lambda v: 255 if v>8 else 0).getbbox() for x in pair];assert all(box)
+   qbox=(max(0,min(x[0] for x in box)-4),max(0,min(x[1] for x in box)-4),min(pair[0].width,max(x[2] for x in box)+4),min(pair[0].height,max(x[3] for x in box)+4))
+   pair=[x.crop(qbox) for x in pair]
+  # Keep the original aspect/scale of both images and rescale equally.
   maxwidth=max(x.width for x in pair);maxheight=max(x.height for x in pair)
   ratio=min(C/maxwidth,700/maxheight)
   ims=[x.resize((round(x.width*ratio),round(x.height*ratio)),Image.Resampling.LANCZOS) for x in pair]
