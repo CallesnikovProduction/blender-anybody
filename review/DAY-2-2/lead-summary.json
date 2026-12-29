@@ -1,0 +1,55 @@
+{
+  "release": "DAY-2-2",
+  "model_sha256": "d5d5ee510b92359657881c3ecd662e549d0e0c25c0bac23e8f93276d820cd90e",
+  "accepted": "B (connected craniocervical support, not an accepted identity reconstruction)",
+  "disposition_C": "Independent scene only; local improvement in one projection; opposite projection not robust.",
+  "baseline_face_unchanged_vertices": 1603,
+  "base_face_triangles": 3044,
+  "old_neck_vertical_checks_ending_below_head": 70,
+  "old_neck_vertical_checks_total": 96,
+  "old_signed_median_gap_nominal_mm": 13.71046,
+  "B_support": {
+    "vertices": 1305,
+    "triangles": 2478,
+    "connected_components": 1,
+    "internal_socket_ring_vertices": 66,
+    "edge_winding_conflicts": 0,
+    "nonadjacent_self_intersection_pairs": 0,
+    "model_open_edges_face": 36,
+    "model_open_edges_shoulder_base": 96
+  },
+  "C": {
+    "affected_face_vertices": 100,
+    "affected_support_vertices": 98,
+    "max_displacement_nominal_mm": 3.377
+  },
+  "capture": {
+    "photos_in_release": 0,
+    "real_measurements_of_person": 0
+  },
+  "QA": {
+    "verified_3_geometry_versions_vs_inputs": true,
+    "exact_pre_post_cleanup_RGB_match": true,
+    "reopen_png_sha256": "3c7c11060dc28b8c1606da10653943053f034732dfc8c0c0e2340aceea8a48fe",
+    "reopen_png_pixels": [
+      490,
+      566
+    ],
+    "optional_guides": 44,
+    "scenes": 6,
+    "external_paths": 0,
+    "images": 0,
+    "libraries": 0,
+    "texts": 0,
+    "weak_import_refs": 0,
+    "git_geometry_sha256": "c2485c966f17363ceb10e8987a793cbf0b92e5a020c1f239daba90ef9621f5a0",
+    "git_geometry_omits_three_dense_hair_curves": true
+  },
+  "limitations": [
+    "Horizontal band under rear skull in raking/profile views.",
+    "Original eye inserts are open color-mapped surfaces; pose and anatomy of eyes unvalidated.",
+    "No true ear surface or measured head size.",
+    "Hair can conceal all differences in the external clipped silhouette.",
+    "Individual likeness is not established by this technical integration."
+  ]
+}
