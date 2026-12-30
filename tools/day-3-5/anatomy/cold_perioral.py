@@ -1,0 +1,26 @@
+import bpy,numpy as np,json,hashlib,sys
+from pathlib import Path
+w=Path(__file__).parent;sys.path.insert(0,str(w));from perioral_geometry import native,tree,nonincident,attr_values,FACE,KEY
+plan=json.loads((w/'perioral-plan.private.json').read_text());pilot=np.load(w/'perioral-pilot.npz');initial=bpy.context.window.scene.name;tag='P1' if bpy.data.filepath.endswith('P1.blend')else 'P0';sha=hashlib.sha256(Path(bpy.data.filepath).read_bytes()).hexdigest()
+s0=next(s for s in bpy.data.scenes if s.name.startswith('20 |'));s1=next(s for s in bpy.data.scenes if s.name.startswith('21 |'))
+def snapshot(s,prefix):
+ bpy.context.window.scene=s;bpy.context.view_layer.update();res={}
+ for o in s.objects:
+  if o.type!='MESH' or not o.name.startswith(prefix+' | '):continue
+  k=o.name.split(' | ',1)[1];res[k]={'native':native(o),'raw':np.array([tuple(v.co)for v in o.data.vertices]),'slots':[(m.link,m.material.name if m.material else None)for m in o.material_slots],'mat':[p.material_index for p in o.data.polygons],'smooth':[p.use_smooth for p in o.data.polygons],'attrs':{a.name:attr_values(a)[1]for a in o.data.attributes if not a.name.startswith('.') and a.domain=='POINT' and a.name!='position'},'keys':{k.name:(k.value,k.relative_key.name,np.array([tuple(v.co)for v in k.data]))for k in o.data.shape_keys.key_blocks}if o.data.shape_keys else {},'groups':[(g.name,g.lock_weight,[(v.index,k.weight)for v in o.data.vertices for k in v.groups if k.group==g.index])for g in o.vertex_groups],'matrix_world':np.array(o.matrix_world),'uv':[a.name for a in o.data.uv_layers]}
+ return res
+A=snapshot(s0,'D34');B=snapshot(s1,'D35');a,b=A[FACE],B[FACE];p,t,mat=a['native'];q,u,mat1=b['native'];N=len(p);F=len(t);split=set(plan['split_original_triangles']);unch=np.setdiff1d(np.arange(F),sorted(split));prot=np.where(np.abs(np.array(plan['vertex_y_delta_m'])[:N])<=1e-12)[0];parent=np.array(plan['triangle_parent']);static={}
+for k in A.keys()&B.keys()-{FACE}:
+ x,y=A[k],B[k];static[k]=all(np.array_equal(i,j)for i,j in zip(x['native'],y['native'])) and np.array_equal(x['raw'],y['raw']) and x['slots']==y['slots'] and x['mat']==y['mat'] and x['attrs'].keys()==y['attrs'].keys() and all(np.array_equal(x['attrs'][z],y['attrs'][z])for z in x['attrs']) and x['keys'].keys()==y['keys'].keys() and all(x['keys'][z][:2]==y['keys'][z][:2] and np.array_equal(x['keys'][z][2],y['keys'][z][2])for z in x['keys'])
+oldkeys=all(k in b['keys'] and a['keys'][k][:2]==b['keys'][k][:2] and np.array_equal(a['keys'][k][2],b['keys'][k][2][:N])for k in a['keys']);oldattrs=all(k in b['attrs'] and np.array_equal(a['attrs'][k],b['attrs'][k][:N])for k in a['attrs']);ta,tb=tree(p,t),tree(q,u);contacts={}
+for k in static:
+ X,Y=tree(*A[k]['native'][:2]),tree(*B[k]['native'][:2]);h,j=set(ta.overlap(X)),set(tb.overlap(Y))
+ if h or j:contacts[k]=[len(h),len(j),len(j-h),len(h-j)]
+attach={}
+for o in s1.objects:
+ if o.type!='CURVES' or not o.name.startswith('D35 | '):continue
+ ti=np.array([v.value for v in o.data.attributes['d33_attach_triangle'].data]);ow=o.data.attributes.get('d33_attach_owner');fi=np.ones(len(ti),bool)if ow is None else np.array([a.value for a in ow.data])==0;ids=ti[fi];attach[o.name]={'count':len(ids),'ordered_tri_exact':bool(np.array_equal(t[ids],u[ids])),'coordinate_triples_exact':bool(np.array_equal(p[t[ids]],q[t[ids]]))}
+O=s1.objects['D35 | '+FACE];key=O.data.shape_keys.key_blocks[KEY];val=key.value;expected=pilot[tag.lower()];r={'tag':tag,'sha':sha,'initial_active_control':initial,'scene':s1.name,'old_vertices':len(p),'new_vertices':len(q),'old_triangles':len(t),'new_triangles':len(u),'static_roles_exact':static,'old_raw_exact':bool(np.array_equal(a['raw'],b['raw'][:N])),'old_keys_exact':oldkeys,'old_attrs_exact':oldattrs,'old_groups_exact':a['groups']==b['groups'],'old_triangles_outside_split_exact':bool(np.array_equal(t[unch],u[unch])),'old_XZ_exact':bool(np.array_equal(p[:,[0,2]],q[:N][:,[0,2]])),'protected_XYZ_exact':bool(np.array_equal(p[prot],q[prot])),'parent_material_exact':bool(np.array_equal(mat[parent],mat1)),'triangle_map_exact':bool(np.array_equal(u,pilot['tri'])),'material_slots_exact':a['slots']==b['slots'],'old_uv_exact':a['uv']==b['uv'],'replay_error_um':float(np.max(np.linalg.norm(q-expected,axis=1))*1e6),'nonincident_self_old_new':[len(nonincident(ta,t)),len(nonincident(tb,u))],'contact_pairs':contacts,'attachment':attach,'selected_key_value':val}
+key.value=0.;bpy.context.view_layer.update();q0=native(O)[0];key.value=1.;bpy.context.view_layer.update();q1=native(O)[0];key.value=val;bpy.context.view_layer.update();r['key_zero_replay_um']=float(np.max(np.linalg.norm(q0-pilot['p0'],axis=1))*1e6);r['key_one_replay_um']=float(np.max(np.linalg.norm(q1-pilot['p1'],axis=1))*1e6)
+assert all(static.values()) and all(v for k,v in r.items()if isinstance(v,bool)) and initial.startswith('01 |') and r['replay_error_um']<.1 and max(r['key_zero_replay_um'],r['key_one_replay_um'])<.1 and r['nonincident_self_old_new']==[0,0] and all(x[2]==x[3]==0 for x in contacts.values()) and all(v['ordered_tri_exact']and v['coordinate_triples_exact']for v in attach.values()) and val==(1. if tag=='P1' else 0.)
+(w/f'cold-{tag}.json').write_text(json.dumps(r,indent=2));np.savez_compressed(w/f'cold-{tag}.npz',face=q,tri=u,mat=mat1,old_face=p,old_tri=t,old_mat=mat);print('COLD_PASS',r,flush=True)
