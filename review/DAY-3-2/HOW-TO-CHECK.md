@@ -56,8 +56,8 @@ states should have the same framing, gaze center and outer aperture. The actual
 native section sheet shows the construction, rather than an inferred human
 measurement, and the hard-view comparison exposes its remaining failure.
 
-- Native geometry/asset-history gate: **PASS** for the bounded study.
-- Robust optical appearance gate: **NOT PASSED**. Keep Scene 16 as accepted
+- Native geometry/asset-history gate: **PASS** for the bounded study, independently verified on both exact native files and the frozen render witness.
+- Robust optical appearance gate: **NOT PASSED** in independent blinded comparison of the whole portrait and opposing light. Keep Scene 16 as accepted
   working basis and Scene 18 as an editable negative/partial experiment.
 - Individual portrait resemblance: **NOT VERIFIED**. No new measurements of
   hidden human anatomy, personal eye color or neutral gaze were inferred.
