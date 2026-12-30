@@ -41,8 +41,9 @@ boolean cut to the only copy.
    diagnostic grid. This is not a clinical anatomical reconstruction.
 4. The sampled ordinary views have modestly more visible iris without widening
    the existing aperture. In the hard left-key oblique view the black crescent
-   becomes a pale irregular second edge; this is **not** its robust removal.
-   The frontal view remains pale/glassy. The residual second edge, uneven limbus
+   becomes a pale irregular second edge; under the opposite key the dark
+   crescent returns and its outline is still irregular. This is **not** robust
+   removal. The frontal view remains pale/glassy. The residual second edge, uneven limbus
    and internal meridian kink prevent optical promotion. Light and native-ray
    endpoint classes are different measurements.
 
