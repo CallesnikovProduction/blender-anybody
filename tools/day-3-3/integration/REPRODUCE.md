@@ -50,7 +50,15 @@ callable to a **separate diagnostic copy** with a separate approved local
 config. Each includes the guarded selected-state normal-fan repair in
 `normal_repair.py`. Do not mix them or assume their custom normals work at other
 shape-key values. Preserve the A file as the true fallback. The prior M1 and
-G1 algorithms are provided for local comparison, not default styling. No
+G1 algorithms are provided for local comparison, not default styling. The
+M3 diagnostic in `surface/apply_M3_diagnostic.py` takes the exact local M2
+composite and a new output, changes only two checked shader socket defaults
+and saves a separate local proof. It softened the existing border modestly
+but did not remove the angular native lip contour or closure shadow, so is
+**not** part of the selected build. Its command is `blender -b --disable-autoexec
+"$M2_COMPOSITE" --python-exit-code 1 --python
+"$T/surface/apply_M3_diagnostic.py" -- "$M2_SHA" "$NEW_M3_PROOF"` (one line,
+closed diagnostic output only; the script writes local change provenance). No
 source-specific camera annotations, native field configuration, identity
 passport data, binary models, source photos/videos or local diagnostic outputs
 are included in Git.
