@@ -1,0 +1,292 @@
+{
+  "schema": "portrait-render-v2",
+  "coordinates": "X camera-positive on screen right in front view; anterior -Y; superior +Z; absolute source scene coordinates",
+  "style": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 48,
+    "seed": 23,
+    "threads": 2,
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "compositing": false,
+    "denoise": false
+  },
+  "world": {
+    "rgb": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "strength": 0.32
+  },
+  "camera": {
+    "projection": "ORTHO",
+    "distance": 0.48,
+    "clip_start": 0.001,
+    "clip_end": 3.0,
+    "dof": false
+  },
+  "focal_target_yz": [
+    0.026,
+    -0.065
+  ],
+  "modes": {
+    "hairline_front": {
+      "x": 0.0002,
+      "az": 0,
+      "el": 16,
+      "span": 0.21,
+      "size": [
+        496,
+        350
+      ],
+      "target_yz": [
+        0.026,
+        0.074
+      ],
+      "distance": 0.48,
+      "samples": 48,
+      "projection": "ORTHO"
+    },
+    "hairline_neg35": {
+      "x": 0.0002,
+      "az": -35,
+      "el": 18,
+      "span": 0.21,
+      "size": [
+        496,
+        350
+      ],
+      "target_yz": [
+        0.026,
+        0.074
+      ],
+      "distance": 0.48,
+      "samples": 48,
+      "projection": "ORTHO"
+    },
+    "hairline_rear_high": {
+      "x": 0.0002,
+      "az": 155,
+      "el": 36,
+      "span": 0.21,
+      "size": [
+        496,
+        350
+      ],
+      "target_yz": [
+        0.026,
+        0.074
+      ],
+      "distance": 0.48,
+      "samples": 48,
+      "projection": "ORTHO"
+    }
+  },
+  "light_aim": [
+    0.0002,
+    -0.022,
+    0.012
+  ],
+  "lights": {
+    "window_left": [
+      [
+        "Window",
+        [
+          -0.19,
+          -0.305,
+          0.22
+        ],
+        0.16,
+        3.85,
+        0.23
+      ],
+      [
+        "Fill",
+        [
+          0.27,
+          -0.17,
+          0.1
+        ],
+        0.32,
+        0.72,
+        null
+      ],
+      [
+        "Ambient rear",
+        [
+          0.15,
+          0.21,
+          0.28
+        ],
+        0.23,
+        1.06,
+        null
+      ]
+    ],
+    "window_right": [
+      [
+        "Window",
+        [
+          0.19,
+          -0.305,
+          0.22
+        ],
+        0.16,
+        3.85,
+        0.23
+      ],
+      [
+        "Fill",
+        [
+          0.27,
+          -0.17,
+          0.1
+        ],
+        0.32,
+        0.72,
+        null
+      ],
+      [
+        "Ambient rear",
+        [
+          0.15,
+          0.21,
+          0.28
+        ],
+        0.23,
+        1.06,
+        null
+      ]
+    ],
+    "side_left": [
+      [
+        "Side key",
+        [
+          -0.28,
+          -0.045,
+          0.18
+        ],
+        0.055,
+        5.25,
+        0.1
+      ],
+      [
+        "Fill",
+        [
+          0.27,
+          -0.17,
+          0.1
+        ],
+        0.32,
+        0.72,
+        null
+      ],
+      [
+        "Ambient rear",
+        [
+          0.15,
+          0.21,
+          0.28
+        ],
+        0.23,
+        1.06,
+        null
+      ]
+    ],
+    "rim_opposed": [
+      [
+        "Rear opposed key",
+        [
+          0.23,
+          0.23,
+          0.19
+        ],
+        0.07,
+        5.2,
+        0.14
+      ],
+      [
+        "Fill",
+        [
+          0.27,
+          -0.17,
+          0.1
+        ],
+        0.32,
+        0.72,
+        null
+      ],
+      [
+        "Ambient rear",
+        [
+          0.15,
+          0.21,
+          0.28
+        ],
+        0.23,
+        1.06,
+        null
+      ]
+    ]
+  },
+  "clay": {
+    "head": {
+      "base": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "rough": 0.71,
+      "spec": 0.17
+    },
+    "eye": {
+      "base": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "rough": 0.36,
+      "spec": 0.26
+    }
+  },
+  "takes": [
+    [
+      "hair_front_window",
+      "hairline_front",
+      "window_left",
+      "native"
+    ],
+    [
+      "hair_neg35_window",
+      "hairline_neg35",
+      "window_left",
+      "native"
+    ],
+    [
+      "hair_neg35_rim",
+      "hairline_neg35",
+      "rim_opposed",
+      "native"
+    ],
+    [
+      "hair_rear_high_rim",
+      "hairline_rear_high",
+      "rim_opposed",
+      "native"
+    ]
+  ],
+  "cycles_bounces": {
+    "max_bounces": 16,
+    "diffuse_bounces": 3,
+    "glossy_bounces": 12,
+    "transmission_bounces": 14,
+    "transparent_max_bounces": 16
+  },
+  "notes": [
+    "Raw fixed hairline/crown detail; intentionally local crop, not no-clipping whole head. Same D29 world/light/EV, 48 spp fixed raw no denoise. The projected subpixel strands and specular noise must be distinguished; never infer individual fibre proof from denoised whole portrait."
+  ]
+}
