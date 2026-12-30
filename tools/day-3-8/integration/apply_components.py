@@ -9,3 +9,9 @@ def apply_components(scene,prefix,c,selected=1.):
     anatomy=apply_cheek(scene,prefix,c,selected=selected)
     surface=apply_tissue(scene,prefix=prefix,field_key=anatomy['key'],field_delta=anatomy['world_delta_m'])
     return {'anatomy':anatomy,'surface':surface}
+
+def apply_components_B(scene,prefix,c,selected=1.):
+    from cheek_b_geometry import apply_cheek as apply_screened_cheek
+    anatomy=apply_screened_cheek(scene,prefix,c,selected=selected)
+    surface=apply_tissue(scene,prefix=prefix,field_key=anatomy['key'],field_delta=anatomy['world_delta_m'])
+    return {'anatomy':anatomy,'surface':surface}
