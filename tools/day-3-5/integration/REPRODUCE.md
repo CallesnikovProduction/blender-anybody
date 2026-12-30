@@ -77,3 +77,10 @@ did not remove that new boundary. Technical success does not equal artistic
 acceptance. Next iteration needs a wider coherent actual surface and a
 graded tessellation/normal continuity construction, not another local edge
 split or cosmetic masking. No likeness percentage, no claim of photorealism.
+
+For exact cross-edition edge representation, use the optional private
+`edge_order` in the replay plan, exported from the already frozen compact
+mesh's native ordered edges. The builder checks it is exactly the unique
+triangle-edge graph, and verifies Blender actually retained that order.
+This avoids nondeterministic inferred edge enumeration; no coordinates,
+triangle order, shape keys, masks, attachment data or rendering are changed.

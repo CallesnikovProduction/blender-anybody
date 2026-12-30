@@ -94,7 +94,15 @@ def apply_perioral(scene,prefix,plan,variant='P0'):
             k,v=attr_values(at)
             if at.data_type in ('INT','BOOLEAN') and any(np.any(v[j]!=v[j[0]])for j,f in W):raise ValueError('Discrete interpolation '+at.name)
             attrs[at.name]=(at.data_type,k,v,interp(v))
-        new=bpy.data.meshes.new(old.name+' • perioral conforming patch');new.from_pydata(raw_new.tolist(),[],TT.tolist());new.update()
+        edge_order=plan.get('edge_order', [])
+        if edge_order:
+            ordered=[tuple(map(int,e)) for e in edge_order]
+            assert all(len(e)==2 and e[0]!=e[1] for e in ordered)
+            assert len(ordered)==len(edges(TT)) and {tuple(sorted(e)) for e in ordered}==set(edges(TT))
+        else:
+            ordered=[]
+        new=bpy.data.meshes.new(old.name+' • perioral conforming patch');new.from_pydata(raw_new.tolist(),ordered,TT.tolist());new.update()
+        if ordered:assert [tuple(e.vertices[:]) for e in new.edges]==ordered, 'Explicit edge ordering changed in Blender'
         for m in mats:new.materials.append(m)
         for i,p in enumerate(new.polygons):p.material_index=int(newmat[i]);p.use_smooth=old.polygons[int(parents[i])].use_smooth;p.select=old.polygons[int(parents[i])].select
         for i,v in enumerate(new.vertices):v.select=old.vertices[i].select if i<N else False
