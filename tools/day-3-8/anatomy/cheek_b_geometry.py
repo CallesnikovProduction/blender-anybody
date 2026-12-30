@@ -103,7 +103,7 @@ def apply_cheek(scene,prefix,c,selected=1.):
     causal={str(e):[ang(G0,E[tuple(e)]),ang(G,E[tuple(e)])]for e in c["solver"]["causal_edges"]};assert all(b-a<5.0 for a,b in causal.values())
     X=tree(Q,T);ss=nonincident(X,T);assert not ss-ss0;contacts={}
     for name,obj in refs.items():
-     z=set(X.overlap(obj));assert z==pairs0[name]
+     z=set(X.overlap(obj));assert z==pairs0[name],("contact pair drift",p,val,name,sorted(z-pairs0[name]),sorted(pairs0[name]-z))
      if z:contacts[name]=[len(pairs0[name]),len(z)]
     w1=witness(X);assert w1==w0,('Closure/tip/frontal role raster changed',sum(a!=b for a,b in zip(w1[0],w0[0])),w1[1],w0[1],sum(a!=b for a,b in zip(w1[2],w0[2])),sum(a!=b for a,b in zip(w1[3],w0[3])))
     r1=sections(X);assert len(r1)==len(r0);sections_out=[]
