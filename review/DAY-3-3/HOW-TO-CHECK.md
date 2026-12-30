@@ -36,7 +36,9 @@ The selected anatomy is a bounded relative crown mass shape key on the
 scene-exclusive face and cranial support. It is not a measurement of a real
 person's hidden skull. The groom is attached to the selected evaluated surface;
 if you edit anatomy further, rebind or regenerate its roots and re-check
-clearance. Changing the geometric shape alone is not a proof of hair fit.
+clearance. Changing the geometric shape alone is not a proof of hair fit. The
+selected crown shape keys on both face and carrier must stay synchronized;
+arbitrary slider changes and dynamic rebind are not certified.
 
 ## What was selected, and what was not
 
@@ -93,9 +95,10 @@ likeness scores. The subject's acceptance has not been obtained.
 - G3 grooming: bounded technical attachment and visibility gate PASS;
   individual styling and natural hair/lash appearance remain partial.
 - G4 robust portrait realism: **NOT VERIFIED**; do not claim finished likeness.
-- G5 native artifact: lead exact cold cross-edition checks **PASS**; all 18
-  archives, selected S19 and custom attributes match the actual frozen witness.
-  Independent exact release verification is separate from artistic acceptance.
+- G5 native artifact: lead and independent exact cold cross-edition checks
+  **PASS**; all 18 archives, selected S19 and custom attributes match the
+  actual frozen witness. Independent native render and static clearance checks
+  passed; artistic acceptance remains separate.
 - G6 subject acceptance: pending.
 
 Inspect real multiple-angle render evidence and the bare/optional makeup
