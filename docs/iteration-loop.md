@@ -31,3 +31,7 @@ new in the three required categories, independently review unused views, and
 deliver separately verified native scene and source-only branch. Lack of a
 merge is not a blocker: verify the previous branch/scene and carry its history
 forward without modifying main.
+
+## DAY-4: Living Identity
+
+After the explicit DAY-4 transition, the [Living Identity extension](day-4-living-identity.md) governs each next numbered cycle. Keep the established roles, reference isolation, exact native lineage and separate branch discipline; distinguish Portrait Fidelity from Photorealistic Credibility. The previous cycle remains the rollback until a new native result passes independent review.
