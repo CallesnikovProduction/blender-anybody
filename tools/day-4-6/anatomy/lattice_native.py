@@ -56,7 +56,9 @@ def exact(a,b):
 
 def apply_lattice(scene,prefix,config):
  c=config;sys.path.insert(0,str(Path(c['d44_helper'])));from apply_craniofacial import _helpers,quality,sha
- R=_helpers(c);bpy.context.window.scene=scene;bpy.context.window.view_layer=scene.view_layers['Daylight | dressed study'];bpy.context.view_layer.update();fc=json.loads(Path(c['lattice_config']).read_text());ar=np.load(c['native_path']);fit=np.load(c['field_path']);assert sha(c['native_path'])==c['native_sha256'] and sha(c['field_path'])==c['field_sha256'];C=fit['centers_mm'];bn=fit['basis_peak'];co=fit['coeff_mm']*c['trust_scale'];scale=1.+fc['max_eye_scale_fraction']*co[-1]/bn[-1];assert 1<=scale<=1.06
+ R=_helpers(c);bpy.context.window.scene=scene;bpy.context.window.view_layer=scene.view_layers['Daylight | dressed study'];bpy.context.view_layer.update();fc=json.loads(Path(c['lattice_config']).read_text());ar=np.load(c['native_path']);fit=np.load(c['field_path']);assert sha(c['native_path'])==c['native_sha256'] and sha(c['field_path'])==c['field_sha256'];C=fit['centers_mm'];bn=fit['basis_peak'];co=fit['coeff_mm']*c['trust_scale'];
+ if not c.get('enable_eye_similarity',True):co[-1]=0.
+ scale=1.+fc['max_eye_scale_fraction']*co[-1]/bn[-1];assert 1<=scale<=1.06
  D=lambda P:field(P,fc,C,bn,co);F,S=fc['carrier_roles'];obs={r:scene.objects[prefix+' | '+r]for r in (F,S)};orig={r:R.native(o,True)for r,o in obs.items()};se=ar['seam_pairs'];key0={r:arrkey(o)for r,o in obs.items()};raw={r:np.asarray([tuple(v.co)for v in o.data.vertices])for r,o in obs.items()};K={r:o.data.shape_keys.key_blocks for r,o in obs.items()};vals={r:{k.name:float(k.value)for k in q if k.name!='Basis'}for r,q in K.items()};meta={r:{k.name:(k.relative_key.name,k.slider_min,k.slider_max,k.interpolation,k.vertex_group,k.mute)for k in q}for r,q in K.items()};ai={r:o.active_shape_key_index for r,o in obs.items()};oldpay={r:payload(o,R)for r,o in obs.items()}
  for r,o in obs.items():assert o.data.users==1 and not o.modifiers and np.array_equal(np.asarray(o.matrix_world),np.eye(4)) and all(np.array_equal(a,b)for a,b in zip(orig[r][:3],[ar[r+'__P'],ar[r+'__T'],ar[r+'__M']]))
  assert not obs[F].data.has_custom_normals and obs[S].data.has_custom_normals
@@ -90,7 +92,8 @@ def apply_lattice(scene,prefix,config):
  for i,k in enumerate(('R','L')):
   mat=Matrix.Translation(Vector(C[i]/1000.))@Matrix.Scale(scale,4)@Matrix.Translation(Vector(-C[i]/1000.))
   for n in eyes[k]:
-   o=scene.objects[n];assert o.data.users==1 and not o.data.shape_keys and not o.modifiers and np.array_equal(np.asarray(o.matrix_world),np.eye(4));o.matrix_world=mat
+   o=scene.objects[n];assert o.data.users==1 and not o.data.shape_keys and not o.modifiers and np.array_equal(np.asarray(o.matrix_world),np.eye(4));
+   if scale!=1.:o.matrix_world=mat
  bpy.context.view_layer.update();other1={n:R.native(scene.objects[n],True)for n in other};tr1={n:R.tree(a)for n,a in other1.items()};oc=[];eps=c['ocular_epsilon_m']
  for n in other:
   if n not in en:assert all(np.array_equal(a,b)for a,b in zip(other[n],other1[n]))
@@ -103,7 +106,7 @@ def apply_lattice(scene,prefix,config):
   a,b=other[x],other[y];A,B=other1[x],other1[y];cen=C[side]/1000.;pa=cen+(A[0]-cen)/scale;pb=cen+(B[0]-cen)/scale;assert np.array_equal(np.asarray(scene.objects[x].matrix_world),np.asarray(scene.objects[y].matrix_world));pn=set(R.tree((pa,A[1],A[2],None)).overlap(R.tree((pb,B[1],B[2],None))));pairs=p0|p1|pn;oldrob=robust_pairs(a[0],a[1],b[0],b[1],pairs,eps);newrob=robust_pairs(pa,A[1],pb,B[1],pairs,eps);assert oldrob==newrob,('same-union robust historical crossing change',x,y,len(newrob-oldrob),len(oldrob-newrob));maxgap=0.;maxspan=0.;maxextent=0.;crossing0=0;crossing1=0
   if not p0:assert not p1 and not pn,('new forbidden ocular crossing',x,y)
   for i,j in pairs:
-   aa=a[0][a[1][i]];bb=b[0][b[1][j]];qq=pa[A[1][i]];rr=pb[B[1][j]];s0,l0=span_extent(aa,bb);s1,l1=span_extent(qq,rr);se=float(abs(s0-s1).max());le=float(abs(l0-l1));assert se<=eps and le<=eps;maxspan=max(maxspan,se);maxextent=max(maxextent,le);crossing0+=int(l0>eps);crossing1+=int(l1>eps)
+   aa=a[0][a[1][i]];bb=b[0][b[1][j]];qq=pa[A[1][i]];rr=pb[B[1][j]];s0,l0=span_extent(aa,bb);s1,l1=span_extent(qq,rr);span_error=float(abs(s0-s1).max());le=float(abs(l0-l1));assert span_error<=eps and le<=eps;maxspan=max(maxspan,span_error);maxextent=max(maxextent,le);crossing0+=int(l0>eps);crossing1+=int(l1>eps)
   assert crossing0==crossing1
   for i,j in (p0^p1)|(p0^pn):
    g0=tri_gap(a[0][a[1][i]],b[0][b[1][j]]);g1=tri_gap(pa[A[1][i]],pb[B[1][j]]);maxgap=max(maxgap,g0,g1);assert max(g0,g1)<=eps,('ambiguous world pair gap',x,y,i,j,g0,g1)
