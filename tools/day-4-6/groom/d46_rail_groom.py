@@ -39,14 +39,14 @@ def rails(P,face,support,c):
     shift=np.linalg.norm(T-q,axis=2).max(1);sc=np.minimum(1,c['max_point_shift_mm']*.001/np.maximum(shift,1e-12));T=q+(T-q)*sc[:,None,None];T[:,:3]=q[:,:3]
     return T.astype('<f4'),tone.astype('<f4'),frontids,outer,side
 
-def raster(P,R,B,grid,depth,hit,watch=None):
+def raster(P,R,B,grid,depth,hit,watch=None,watch_visible=False):
     lo=np.asarray(grid['origin_xy']);step=float(grid['step']);nx,ny=grid['nx'],grid['ny'];K=P.shape[1]-1;raw=np.zeros(nx*ny,bool);vis=np.zeros_like(raw);marked=np.zeros(len(P),bool);dd=depth.ravel();hh=hit.ravel();ww=None if watch is None else watch.ravel()
     for st in range(0,len(P),180):
         xx=P[st:st+180].astype(float)@B;a=xx[:,:-1].reshape(-1,3);v=(xx[:,1:]-xx[:,:-1]).reshape(-1,3);rad=np.maximum(R[st:st+180,:-1],R[st:st+180,1:]).ravel()/step;a[:,:2]=(a[:,:2]-lo)/step;v[:,:2]/=step
         z=a[:,:2]+v[:,:2];mi=np.maximum(np.ceil(np.minimum(a[:,:2],z)-rad[:,None]).astype(int),0);ma=np.minimum(np.floor(np.maximum(a[:,:2],z)+rad[:,None]).astype(int),np.array([nx-1,ny-1]));sz=np.maximum(ma-mi+1,0);count=sz[:,0]*sz[:,1];ix=np.repeat(np.arange(len(count)),count)
         if not len(ix):continue
         offset=np.arange(len(ix))-np.repeat(np.cumsum(count)-count,count);xy=np.column_stack((mi[ix,0]+offset%sz[ix,0],mi[ix,1]+offset//sz[ix,0]));pix=xy[:,1]*nx+xy[:,0];ev=v[ix,:2];frac=np.clip(np.sum((xy-a[ix,:2])*ev,axis=1)/np.maximum(np.sum(ev*ev,1),1e-18),0,1);near=a[ix,:2]+ev*frac[:,None];dist2=np.sum((xy-near)**2,1);ok=dist2<=rad[ix]**2;dep=a[ix,2]+frac*v[ix,2]+step*np.sqrt(np.maximum(rad[ix]**2-dist2,0));raw[pix[ok]]=True;good=ok&hh[pix]&(dep>dd[pix]+1e-8);vis[pix[good]]=True
-        if ww is not None:marked[st+ix[ok&ww[pix]]//K]=True
+        if ww is not None:marked[st+ix[ok&ww[pix]&((good|~hh[pix]) if watch_visible else True)]//K]=True
     return raw.reshape(ny,nx),vis.reshape(ny,nx),marked
 
 def compare(A,V,C,W,hit,c):
@@ -80,14 +80,33 @@ def apply_rail_groom(scene,prefix,config):
         if not rec['pass']:
             _,_,mark=raster(P,R,B,grid,depth,hit,bad);restore|=mark&(factors>0)
     if restore.any():Q[restore]=P[restore];factors[restore]=0
-    reports=[]
+    first_restore=restore.copy();repair2=np.zeros(len(P),bool);after1=[]
     for az,el,B,grid,depth,hit,aa,vv,rec in data:
-        if restore.any():cc,ww,_=raster(Q,R,B,grid,depth,hit);final,_=compare(aa,vv,cc,ww,hit,c)
-        else:final=rec
-        reports.append({'view':[az,el],'initial':rec,'final':final});print('D46_COVERAGE_FINAL',az,el,final,flush=True)
+        if restore.any():cc,ww,_=raster(Q,R,B,grid,depth,hit);final,bad=compare(aa,vv,cc,ww,hit,c)
+        else:final=rec;bad=np.zeros_like(hit)
+        after1.append((final,bad));print('D46_COVERAGE_AFTER_FIRST',az,el,final,flush=True)
+        if not final['pass']:
+            _,_,mark=raster(P,R,B,grid,depth,hit,bad,watch_visible=True);repair2|=mark&(factors>0)
+    if repair2.any():
+        for i in np.flatnonzero(repair2):
+            ax,cap=contacts(P[i],R[i],allc)
+            if ax or cap:failed.append((int(i),'old_restored_contact',ax,cap))
+        Q[repair2]=P[repair2];factors[repair2]=0;restore|=repair2
+    print('D46_COVERAGE_REPAIR_COUNTS',int(first_restore.sum()),int(repair2.sum()),flush=True)
+    reports=[]
+    for (az,el,B,grid,depth,hit,aa,vv,rec),(before2,_) in zip(data,after1):
+        if repair2.any():cc,ww,_=raster(Q,R,B,grid,depth,hit);final,_=compare(aa,vv,cc,ww,hit,c)
+        else:final=before2
+        reports.append({'view':[az,el],'initial':rec,'after_first_restore':before2,'final':final});print('D46_COVERAGE_FINAL',az,el,final,flush=True)
     changed=np.any(Q!=P,axis=(1,2));motion=np.linalg.norm(Q-P,axis=2)*1000;newlen=np.linalg.norm(np.diff(Q.astype(float),axis=1),axis=2).sum(1);ret=float(np.mean(factors[front]>=.50));med=float(np.median(np.max(motion[front,6:],1)));ratio=newlen/oldlen;goodstyle=ret>=c['min_front_retention'] and med>=c['min_front_median_motion_mm'];physical=not(failed or lost or badroot);cov=all(x['final']['pass']for x in reports);decision='PASS'if physical and cov and goodstyle else'HOLD'
     rec={'decision':decision,'physical_pass':physical,'coverage_pass':cov,'style_diagnostic_pass':bool(goodstyle),'count':len(P),'changed_curves':int(changed.sum()),'front_core_curves':int(front.sum()),'front_half_or_more_retained':ret,'front_median_max_motion_mm':med,'coverage_repair_restored':int(restore.sum()),'strength_counts':{str(x):int((factors==x).sum())for x in np.unique(factors)},'movement_max_mm':float(motion.max()),'arc_ratio':stats(ratio),'old_new_tip_z_mm':[stats(P[:,-1,2]*1000),stats(Q[:,-1,2]*1000)],'old_position_sha256':sha(P),'position_sha256':sha(Q),'radius_sha256':sha(R),'root_first3_exact':bool(np.array_equal(P[:,:3],Q[:,:3])),'coverage':reports,'root_signed_mm':stats(roots),'lost_first_exit':len(lost),'bad_roots':len(badroot),'axis_or_radius_failures':len(failed),'failure_examples':failed[:12],'carrier_mesh_hashes':allc.marks,'limits':'Static editable native control polylines, max-radius capsule; integer screen geometry coverage, not radiance, hair-hair, spline or dynamics; model-normalized rails and illustrative uncalibrated pigment.'}
+    rec['coverage_repair1_count']=int(first_restore.sum());rec['coverage_repair2_count']=int(repair2.sum())
     print('D46_RAIL_RESULT',rec,flush=True)
     if decision!='PASS':return rec
     D.attributes['position'].data.foreach_set('vector',Q.reshape(-1,3).ravel());D.update_tag();rec['material']=shader(o,tone,prefix,c) if c['apply_material'] else o.material_slots[0].material.name
     q,r,n,a=_read(o);assert np.array_equal(q,Q)and np.array_equal(r,R)and np.array_equal(n,N)and all(np.array_equal(a[z],A[z])for z in A if z!='position');rec['tone_sha256']=sha(tone)if c['apply_material']else None;return rec
+
+
+def apply_ribbon_material_only(scene,prefix,config):
+ c=cfg(config);choose(scene);get=lambda n:scene.objects[prefix+' | '+n];o=get(HAIR);D=o.data;assert D.users==1 and len(o.users_scene)==1 and not o.modifiers and not o.animation_data and o.parent is None and D.surface is None
+ P,R,N,A=_read(o);face=Carrier([get(FACE)]);support=Carrier([get(SUPPORT)]);_,tone,_,_,_=rails(P,face,support,c);mat=shader(o,tone,prefix,c);q,r,n,a=_read(o);assert np.array_equal(q,P)and np.array_equal(r,R)and np.array_equal(n,N)and all(np.array_equal(a[z],A[z])for z in A);assert set(a)==set(A)|{'d46_ribbon_tone'};return {'decision':'PASS','geometry_changed':False,'old_native_attrs_exact':True,'position_sha256':sha(P),'radius_sha256':sha(R),'tone_sha256':sha(tone),'material':mat,'limitation':'Native strand pigment, root-to-tip illustration only; no color calibration or hairstyle shape change.'}
