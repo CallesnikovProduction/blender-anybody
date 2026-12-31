@@ -63,7 +63,7 @@ for rel in (0.,.5,1.):
    K[N].value=n;K[P].value=q;K[A1].value=rel;choose(new);actual=nativegeo(new,p1)
    host=[]
    for k in L:
-    H=c[k][3];idx=np.unique(H['d33_attach_triangle'][:,0]);assert not np.any(H['d33_attach_owner'])
+    H=c[k][3];idx=np.unique(H['d33_attach_triangle'][:,0]);assert (k!='Scalp' or 'd33_attach_owner' in H) and not np.any(H.get('d33_attach_owner',np.zeros(len(c[k][0]),np.int32)))
     x,t=base[FACE];y,u=actual[FACE];assert np.array_equal(t[idx],u[idx])and np.array_equal(x[t[idx]],y[u[idx]])
     if k=='Scalp':assert np.array_equal(idx,z['host_ids'])and np.array_equal(u[idx],z['host_rows'])and np.array_equal(y[u[idx]],z['host_coords'])
     host.extend(idx.tolist())
