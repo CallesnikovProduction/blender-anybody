@@ -8,7 +8,7 @@ import scipy.sparse.linalg as sl
 from scipy.sparse.csgraph import dijkstra
 from joint_annulus import F,Shell,edges,unit,quality,face_contact,signed_gate
 from seat_baseline import rings
-from apply_joint_annulus import basal
+from seat_baseline import basal
 
 def smooth(x):
  x=np.clip(x,0.,1.);return x*x*x*(10+x*(-15+6*x))
