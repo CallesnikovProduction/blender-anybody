@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,sys
 from pathlib import Path
 import bpy
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--expected-sha',required=True);p.add_argument('--base-scene',type=int,choices=(36,),default=36);p.add_argument('--component',action='append',default=[]);p.add_argument('--config',type=Path);p.add_argument('--report',type=Path);p.add_argument('--selection',choices=('geometry','material','both','hold'));a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);src=a.source.resolve();out=a.out.resolve()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--expected-sha',required=True);p.add_argument('--base-scene',type=int,choices=(36,),default=36);p.add_argument('--component',action='append',default=[]);p.add_argument('--config',type=Path);p.add_argument('--report',type=Path);p.add_argument('--selection',choices=('groom','material','groom-material','groom-study','hold'));a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);src=a.source.resolve();out=a.out.resolve()
 def sha(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 assert src!=out and not out.exists() and sha(src)==a.expected_sha;cfg=json.loads(a.config.read_text()) if a.config else {};assert not a.report or not a.report.exists()
@@ -55,11 +55,12 @@ for i,desc in enumerate(a.component):
  report[fn]=q;bpy.context.view_layer.update()
 assert set(cfg)<=set(report);assert len(bpy.data.scenes)==39
 if a.selection:
-    m=bpy.data.materials.get('D53 | Rooted optical lock pigment • melanin')
-    if m is not None:
-        m.node_tree.nodes['D53 | Physical strand absorption / 0 = inherited hair'].outputs[0].default_value=0.0 if a.selection=='hold' else 1.0
-    new['scope']='Static editable portrait framing study. Selection: '+a.selection+'. No exact appearance or animation claim.'
-    new['selected_working_scene']=new.name if a.selection!='hold' else ss[35].name
+    selected = a.selection in ('groom','material','groom-material')
+    material = bpy.data.materials.get('D53 | Layered dry and moist vermilion')
+    if material is not None:
+        material.node_tree.nodes['D53 | Vermilion epithelium / 0 = inherited optics'].outputs[0].default_value = 1.0 if a.selection in ('material','groom-material') else 0.0
+    new['scope']='Static editable reference-first reconstruction. Selection: '+a.selection+'. No exact appearance or animation claim.'
+    new['selected_working_scene']=new.name if selected else ss[35].name
     new['selected_engineering_scene']=ss[36].name
     new['static_contract']='Static native study, not animation, identity validation, or calibrated anatomy.'
 
