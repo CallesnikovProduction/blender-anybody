@@ -2,7 +2,7 @@
 import argparse,hashlib,importlib.util,json,sys
 from pathlib import Path
 import bpy
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--expected-sha',required=True);p.add_argument('--base-scene',type=int,choices=(36,),default=36);p.add_argument('--component',action='append',default=[]);p.add_argument('--config',type=Path);p.add_argument('--report',type=Path);a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);src=a.source.resolve();out=a.out.resolve()
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('source',type=Path);p.add_argument('out',type=Path);p.add_argument('--expected-sha',required=True);p.add_argument('--base-scene',type=int,choices=(36,),default=36);p.add_argument('--component',action='append',default=[]);p.add_argument('--config',type=Path);p.add_argument('--report',type=Path);p.add_argument('--selection',choices=('geometry','material','both','hold'));a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);src=a.source.resolve();out=a.out.resolve()
 def sha(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 assert src!=out and not out.exists() and sha(src)==a.expected_sha;cfg=json.loads(a.config.read_text()) if a.config else {};assert not a.report or not a.report.exists()
@@ -54,6 +54,15 @@ for i,desc in enumerate(a.component):
  if isinstance(q,dict) and q.get('decision')=='HOLD':raise ValueError('component HOLD '+fn)
  report[fn]=q;bpy.context.view_layer.update()
 assert set(cfg)<=set(report);assert len(bpy.data.scenes)==38
+if a.selection:
+    m=bpy.data.materials.get('D52 | Rooted optical lock pigment • melanin')
+    if m is not None:
+        m.node_tree.nodes['D52 | Physical strand absorption / 0 = inherited hair'].outputs[0].default_value=0.0 if a.selection=='hold' else 1.0
+    new['scope']='Static editable portrait framing study. Selection: '+a.selection+'. No exact appearance or animation claim.'
+    new['selected_working_scene']=new.name if a.selection!='hold' else ss[35].name
+    new['selected_engineering_scene']=ss[36].name
+    new['static_contract']='Static native study, not animation, identity validation, or calibrated anatomy.'
+
 assert not (bpy.data.images or bpy.data.libraries or bpy.data.texts or bpy.utils.blend_paths() or any(x.library_weak_reference for x in bpy.data.user_map()))
 bpy.context.window.scene=ss[1];bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(out),compress=True,relative_remap=True);assert sha(src)==a.expected_sha
 if a.report:a.report.write_text(json.dumps(report,indent=2,default=str,ensure_ascii=False)+'\n')
