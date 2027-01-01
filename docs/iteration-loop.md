@@ -35,3 +35,7 @@ forward without modifying main.
 ## DAY-4: Living Identity
 
 After the explicit DAY-4 transition, the [Living Identity extension](day-4-living-identity.md) governs each next numbered cycle. Keep the established roles, reference isolation, exact native lineage and separate branch discipline; distinguish Portrait Fidelity from Photorealistic Credibility. The previous cycle remains the rollback until a new native result passes independent review.
+
+## DAY-5: mandatory Blender Unslop
+
+From DAY-5-3, [Blender Unslop adoption](blender-unslop-adoption.md) is obligatory for the architect, every profile specialist and the independent auditor. Preserve the established role and version discipline; reference-first investigation and real before/during/after evidence are required. Log actual tool deficiencies separately; do not change the skill as part of the portrait iteration.
