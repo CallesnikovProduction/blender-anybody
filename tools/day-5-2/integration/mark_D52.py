@@ -7,6 +7,10 @@ assert sha(src)==a.expected_sha and not a.out.exists() and len(bpy.data.scenes)=
 s=next(x for x in bpy.data.scenes if x.name.startswith('38 |'))
 vis=next(x for x in bpy.data.scenes if x.name.startswith('35 |'));eng=next(x for x in bpy.data.scenes if x.name.startswith('36 |'))
 s.name='38 | Whole portrait • Face framing study'
+m=bpy.data.materials.get('D52 | Rooted optical lock pigment • melanin')
+if m is not None:
+    control=m.node_tree.nodes['D52 | Physical strand absorption / 0 = inherited hair']
+    control.outputs[0].default_value=0.0 if a.selection=='hold' else 1.0
 s['scope']='Static, editable whole portrait framing study. Selection: '+a.selection+'. No claim of exact appearance or animation acceptance.'
 s['selected_working_scene']=s.name if a.selection!='hold' else vis.name
 s['selected_engineering_scene']=eng.name
