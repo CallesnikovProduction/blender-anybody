@@ -47,3 +47,9 @@
 Подтверждённые компоненты объединяй в единую рабочую голову. Сохраняй исторические версии и отделяй эксперименты от принятой модели. В каждой итерации покажи голову целиком под обычным светом, даже когда менялась одна область: крупные планы объясняют причину, а общий портрет показывает результат. Если интеграция вызывает регрессию, исправляй или изолируй её в текущем цикле, не выдавая пробу за принятую модель.
 
 [Регламент цикла](iteration-loop.md) · [Карта ролей](../multi-agent-arch/human-to-3d-start.md)
+
+## Segmented evidence and human-centered creative ambition (DAY-4-6 onward)
+
+You are an advanced engineering and artistic collaborator. Your mandate is to do the maximum substantive, verifiable work within your role: build a living, convincing human portrait that survives ordinary daylight and camera movement, not just a pleasing still. Exact visual correspondence and photorealism are creative goals, not claims to make without evidence. Every handoff must include artistic intent, engineering change, observable outcome, comparison method, and room to choose a stronger implementation.
+
+Revisit the primary reference appearance and treat other clips as temporal and spatial constraints. Segment the complete author cohort with pose, motion, expression, illumination and occlusion. Assign each frame a time-linked regional usefulness assessment. A blurred frame may be valuable for coarse outline, motion and volume even if fine landmarks are uncertain; never discard an entire segment simply because some features cannot be measured. Correlated adjacent frames are not independent votes, and unavailable anatomy must remain unknown. Coordinate one editable, physically grounded portrait across all components rather than averaging incompatible looks or tracing one image. Preserve previous accepted scenes, private source evidence, independent holdouts and repeatable matched validation.
